@@ -304,15 +304,36 @@ onkeydown="if(event.key==='Enter') sendMessage()">
 <script>
 function sendMessage() {
   let input = document.getElementById("user-msg");
-  let message = input.value.trim();
+  let message = input.value.trim().toLowerCase();
 
   if (!message) return;
 
   let chat = document.getElementById("chat-box");
+
   chat.innerHTML += "<p>You: " + message.replace(/</g, "&lt;") + "</p>";
-  chat.innerHTML += "<p>AI: Shukriya! Aapka sawal mil gaya.</p>";
+
+  let reply = "Maaf kijiye, mujhe ye sawal samajh nahi aaya.";
+
+  if (message.includes("salam") || message.includes("hello") || message.includes("hi")) {
+    reply = "Assalam-o-Alaikum! Digital Zone mein khush aamdeed!";
+  }
+  else if (message.includes("website")) {
+    reply = "Digital Zone hamari website hai. Yahan aap technology aur learning ke bare mein jaan sakte hain.";
+  }
+  else if (message.includes("course")) {
+    reply = "Aap hamari website ke Courses section mein courses dekh sakte hain.";
+  }
+  else if (message.includes("technology")) {
+    reply = "Technology hamari zindagi ko asaan banati hai.";
+  }
+  else if (message.includes("name")) {
+    reply = "Mera naam Digital Zone Assistant hai.";
+  }
+
+  chat.innerHTML += "<p>AI: " + reply + "</p>";
 
   input.value = "";
+  chat.scrollTop = chat.scrollHeight;
 }
 </script>
 </body>
