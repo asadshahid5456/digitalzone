@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital World Dashboard</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #101a35;
+  color: white;
+  text-align: center;
+}
+header {
+  background: #172750;
+  padding: 25px;
+}
+.card {
+  background: #20345c;
+  padding: 30px;
+  margin: 50px auto;
+  width: 80%;
+  max-width: 450px;
+  border-radius: 15px;
+}
+button {
+  background: #00d9ff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Digital World</h1>
+<p>User Dashboard</p>
+</header>
+
+<div class="card">
+<h2>Welcome!</h2>
+<p id="userEmail">Loading user...</p>
+<button id="logoutBtn">Logout</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyASO-Z-zWtgYK5YUzmkaEObjqFusvFYPDw",
+  authDomain: "juju-c478c.firebaseapp.com",
+  projectId: "juju-c478c",
+  storageBucket: "juju-c478c.firebasestorage.app",
+  messagingSenderId: "254836951128",
+  appId: "1:254836951128:web:e00c4ecc7d185f7a09622d"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    document.getElementById("userEmail").textContent = user.email;
+  } else {
+    window.location.href = "login.html";
+  }
+});
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await signOut(auth);
+  window.location.href = "login.html";
+};
+</script>
+
+</body>
+</html>
