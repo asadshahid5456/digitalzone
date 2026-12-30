@@ -304,6 +304,12 @@ onkeydown="if(event.key==='Enter') sendMessage()">
 <script>
 function sendMessage() {
   let input = document.getElementById("user-msg");
+  else if (message.includes("time")) {
+  reply = "Abhi ka time hai: " + new Date().toLocaleTimeString();
+}
+else if (message.includes("date")) {
+  reply = "Aaj ki date hai: " + new Date().toLocaleDateString();
+}
   let message = input.value.trim().toLowerCase();
 
   if (!message) return;
