@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Zone Admin</title>
+<style>
+body{margin:0;font-family:Arial;background:#080d24;color:white}
+header{background:#101936;padding:22px;color:#00e5ff;font-size:25px;font-weight:bold}
+main{padding:30px;max-width:750px;margin:auto}
+.card{background:#151f40;padding:25px;border-radius:15px;margin:20px 0}
+h2{color:#00e5ff}
+input,textarea{width:100%;padding:13px;margin:10px 0;box-sizing:border-box;border:0;border-radius:7px}
+button{background:#00e5ff;border:0;padding:13px 25px;border-radius:8px;cursor:pointer;font-weight:bold}
+.post{background:#202e52;padding:15px;margin:12px 0;border-radius:8px}
+</style>
+</head>
+<body>
+<header>🌐 Digital Zone Admin</header>
+<main>
+<div class="card">
+<h2>Dashboard</h2>
+<p>Total Posts: <span id="count">0</span></p>
+</div>
+
+<div class="card">
+<h2>Add New News</h2>
+<input id="title" placeholder="News Title">
+<textarea id="description" placeholder="News Description"></textarea>
+<button onclick="addPost()">Publish News</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h2>Published News</h2>
+<div id="posts"></div>
+</div>
+</main>
+
+<script>
+function getPosts(){
+return JSON.parse(localStorage.getItem("digitalNews") || "[]");
+}
+
+function showPosts(){
+let posts=getPosts();
+document.getElementById("count").textContent=posts.length;
+document.getElementById("posts").innerHTML="";
+posts.forEach(post=>{
+let div=document.createElement("div");
+div.className="post";
+let h=document.createElement("h3");
+h.textContent=post.title;
+let p=document.createElement("p");
+p.textContent=post.description;
+div.append(h,p);
+document.getElementById("posts").appendChild(div);
+});
+}
+
+function addPost(){
+let title=document.getElementById("title").value.trim();
+let description=document.getElementById("description").value.trim();
+
+if(!title || !description){
+document.getElementById("message").textContent="Please fill both fields.";
+return;
+}
+
+let posts=getPosts();
+posts.push({title,description});
+localStorage.setItem("digitalNews",JSON.stringify(posts));
+
+document.getElementById("title").value="";
+document.getElementById("description").value="";
+document.getElementById("message").textContent="News added in this browser!";
+showPosts();
+}
+
+showPosts();
+</script>
+</body>
+</html>
