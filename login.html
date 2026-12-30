@@ -104,7 +104,7 @@ document.getElementById("loginBtn").onclick = async () => {
  try {
   await signInWithEmailAndPassword(auth,email.value,password.value);
   message.textContent = "Login successful!";
-  window.location.href = "index.html";
+  window.location.href = "dashboard.html";
  } catch(error) {
   message.textContent = error.message;
  }
