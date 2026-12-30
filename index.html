@@ -225,7 +225,9 @@ function searchWebsite() {
   <div id="chat-box">
     <p>AI: Assalam-o-Alaikum! Main aapki kya madad kar sakta hoon?</p>
   </div>
-  <input id="user-msg" type="text" placeholder="Apna sawal likhein...">
+<input id="user-msg" type="text"
+placeholder="Apna sawal likhein..."
+onkeydown="if(event.key==='Enter') sendMessage()">
   <button onclick="sendMessage()">Send</button>
 </div>
 
