@@ -221,6 +221,51 @@ function searchWebsite() {
 
 <button onclick="changeTheme()" style="position:fixed; right:15px; bottom:15px; z-index:1000; padding:15px; border-radius:25px;">
 scripit}
+  <div id="ai-chat">
+  <h2>🤖 Digital Zone AI Assistant</h2>
+  <div id="chat-box">
+    <p>AI: Assalam-o-Alaikum! Main aapki kya madad kar sakta hoon?</p>
+  </div>
+  <input id="user-msg" type="text" placeholder="Apna sawal likhein...">
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<style>
+#ai-chat {
+  background: #18243a;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 450px;
+  margin: 30px auto;
+}
+#chat-box {
+  background: white;
+  color: black;
+  padding: 12px;
+  min-height: 100px;
+  margin-bottom: 10px;
+}
+#user-msg {
+  padding: 10px;
+  width: 65%;
+}
+</style>
+
+<script>
+function sendMessage() {
+  let input = document.getElementById("user-msg");
+  let message = input.value.trim();
+
+  if (!message) return;
+
+  let chat = document.getElementById("chat-box");
+  chat.innerHTML += "<p>You: " + message.replace(/</g, "&lt;") + "</p>";
+  chat.innerHTML += "<p>AI: Shukriya! Aapka sawal mil gaya.</p>";
+
+  input.value = "";
+}
+</script>
 </body>
 
 </html>
