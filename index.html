@@ -281,20 +281,17 @@ onkeydown="if(event.key==='Enter') sendMessage()">
 
 <script>
 function sendMessage() {
+;
+function sendMessage() {
   let input = document.getElementById("user-msg");
-  else if (message.includes("time")) {
-  reply = "Abhi ka time hai: " + new Date().toLocaleTimeString();
-}
-else if (message.includes("date")) {
-  reply = "Aaj ki date hai: " + new Date().toLocaleDateString();
-}
   let message = input.value.trim().toLowerCase();
 
   if (!message) return;
 
   let chat = document.getElementById("chat-box");
+  let safeMessage = message.replace(/</g, "&lt;");
 
-  chat.innerHTML += "<p>You: " + message.replace(/</g, "&lt;") + "</p>";
+  chat.innerHTML += "<p>You: " + safeMessage + "</p>";
 
   let reply = "Maaf kijiye, mujhe ye sawal samajh nahi aaya.";
 
@@ -302,32 +299,38 @@ else if (message.includes("date")) {
     reply = "Assalam-o-Alaikum! Digital Zone mein khush aamdeed!";
   }
   else if (message.includes("website")) {
-    reply = "Digital Zone hamari website hai. Yahan aap technology aur learning ke bare mein jaan sakte hain.";
+    reply = "Digital Zone hamari website hai.";
   }
   else if (message.includes("course")) {
-    reply = "Aap hamari website ke Courses section mein courses dekh sakte hain.";
+    reply = "Aap Courses section mein courses dekh sakte hain.";
   }
   else if (message.includes("technology")) {
     reply = "Technology hamari zindagi ko asaan banati hai.";
   }
   else if (message.includes("name")) {
-    else if (message.includes("help")) {
-  reply = "Main aapki website, courses aur technology ke bare mein madad kar sakta hoon.";
-}
-else if (message.includes("how are you")) {
-  reply = "Main theek hoon! Aap sunayein?";
-}
-else if (message.includes("thank")) {
-  reply = "Aapka bohat shukriya!";
-}
     reply = "Mera naam Digital Zone Assistant hai.";
+  }
+  else if (message.includes("help")) {
+    reply = "Main website, courses aur technology ke bare mein madad kar sakta hoon.";
+  }
+  else if (message.includes("how are you")) {
+    reply = "Main theek hoon! Aap sunayein?";
+  }
+  else if (message.includes("thank")) {
+    reply = "Aapka bohat shukriya!";
+  }
+  else if (message.includes("time")) {
+    reply = "Abhi ka time hai: " + new Date().toLocaleTimeString();
+  }
+  else if (message.includes("date")) {
+    reply = "Aaj ki date hai: " + new Date().toLocaleDateString();
   }
 
   chat.innerHTML += "<p>AI: " + reply + "</p>";
 
   input.value = "";
   chat.scrollTop = chat.scrollHeight;
-}
+}}
 </script>
 </body>
 
