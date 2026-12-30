@@ -172,6 +172,42 @@ apiKey: "AIzaSyASO-Z-zWtgYK5YUzmkaEObjqFusvFYPDw",
   <p>Email: digitalworld@example.com</p>
 </section>
 
+<section style="text-align:center; padding:35px; background:#080d24; color:white;">
+  <h2>Search Digital World</h2>
+
+  <input
+    type="text"
+    id="searchBox"
+    placeholder="Search here..."
+    style="padding:13px; width:70%; max-width:350px; border-radius:8px; border:none;"
+  >
+
+  <button
+    onclick="searchWebsite()"
+    style="padding:13px; background:#00e5ff; border:none; border-radius:8px;">
+    Search
+  </button>
+
+  <p id="searchResult"></p>
+</section>
+
+<script>
+function searchWebsite() {
+  let query = document.getElementById("searchBox").value.toLowerCase();
+
+  if (query.includes("about")) {
+    location.href = "#about";
+  } else if (query.includes("services")) {
+    location.href = "#services";
+  } else if (query.includes("contact")) {
+    location.href = "#contact";
+  } else {
+    document.getElementById("searchResult").textContent =
+      "No matching section found!";
+  }
+}
+</script>
+
 </body>
   
 <nav style="background:#151f40; padding:18px; text-align:center;">
