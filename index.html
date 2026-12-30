@@ -233,6 +233,8 @@ onkeydown="if(event.key==='Enter') sendMessage()">
 
 <style>
 #ai-chat {
+ <style>
+#ai-chat {
   background: #18243a;
   color: white;
   padding: 20px;
@@ -240,6 +242,19 @@ onkeydown="if(event.key==='Enter') sendMessage()">
   max-width: 450px;
   margin: 30px auto;
 }
+
+#chat-box {
+  background: #0b1430;
+  color: white;
+  padding: 15px;
+  min-height: 180px;
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 1px solid #00e5ff;
+}
+
 #chat-box p {
   background: #15264b;
   padding: 10px;
@@ -247,7 +262,29 @@ onkeydown="if(event.key==='Enter') sendMessage()">
   margin: 8px 0;
   overflow-wrap: anywhere;
 }
+
+#user-msg {
+  padding: 12px;
+  width: 70%;
+  border-radius: 8px;
+  border: 2px solid #00e5ff;
+  outline: none;
 }
+
+#ai-chat button {
+  background: #00e5ff;
+  color: #080d24;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+#ai-chat button:hover {
+  background: white;
+}
+</style>
 <style>
 #ai-chat {
   background: #18243a;
