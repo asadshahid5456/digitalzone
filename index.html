@@ -281,7 +281,23 @@ else if (message.includes("mera naam kya hai") || message.includes("mera name ky
   
   chat.innerHTML += "<p>You: " +
     message.replace(/</g, "&lt;") + "</p>";
-if (message.includes("hello") || message.includes("hi") ||
+if (
+  (message.startsWith("mera naam ") || message.startsWith("mera name ")) &&
+  !message.includes("kia") &&
+  !message.includes("kya")
+) {
+  userName = message.replace(/^mera (naam|name) /, "").replace("hai", "").replace("hae", "").trim();
+  reply = "Aap se mil kar khushi hui, " + userName + "!";
+}
+else if (
+  message.includes("mera naam kya hai") ||
+  message.includes("mera naam kia hae") ||
+  message.includes("mera name kya hai") ||
+  message.includes("mera name kia hae")
+) {
+  reply = userName ? "Aapka naam " + userName + " hai." : "Aap ne abhi apna naam nahi bataya.";
+}
+else if (message.includes("hello") || message.includes("hi") ||
   if (message.includes("hello") || message.includes("hi") ||
       message.includes("salam") || message.includes("assalam")) {
     reply = "Wa Alaikum Assalam! Digital Zone mein khush aamdeed!";
