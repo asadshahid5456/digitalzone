@@ -123,7 +123,11 @@ card.style.display=card.innerText.toLowerCase().includes(query)?"block":"none";
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
   import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
+import {
+  getAI,
+  getGenerativeModel,
+  GoogleAIBackend
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js";
 const firebaseConfig = {
 apiKey: "AIzaSyASO-Z-zWtgYK5YUzmkaEObjqFusvFYPDw",
   authDomain: "juju-c478c.firebaseapp.com",
