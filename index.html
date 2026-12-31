@@ -259,6 +259,7 @@ onkeydown="if(event.key==='Enter') sendMessage()">
 <script>
 let userName = "";
   
+
 function sendMessage() {
   let input = document.getElementById("user-msg");
   let message = input.value.trim().toLowerCase();
@@ -267,54 +268,44 @@ function sendMessage() {
 
   let chat = document.getElementById("chat-box");
   let reply = "Maaf kijiye, mujhe ye sawal samajh nahi aaya.";
-if (
-  (message.startsWith("mera naam ") || message.startsWith("mera name ")) &&
-  !message.includes("kia") &&
-  !message.includes("kya")
-) {
-  userName = message.replace(/^mera (naam|name) /, "").replace("hai", "").replace("hae", "").trim();
-  reply = "Aap se mil kar khushi hui, " + userName + "!";
-}
-else if (message.includes("mera naam kya hai") || message.includes("mera name kya hai")) {
-  reply = userName ? "Aapka naam " + userName + " hai." : "Aap ne abhi apna naam nahi bataya.";
-}
-  
-  chat.innerHTML += "<p>You: " +
-    message.replace(/</g, "&lt;") + "</p>";
-if (
-  (message.startsWith("mera naam ") || message.startsWith("mera name ")) &&
-  !message.includes("kia") &&
-  !message.includes("kya")
-) {
-  userName = message.replace(/^mera (naam|name) /, "").replace("hai", "").replace("hae", "").trim();
-  reply = "Aap se mil kar khushi hui, " + userName + "!";
-}
-else if (
-  message.includes("mera naam kya hai") ||
-  message.includes("mera naam kia hae") ||
-  message.includes("mera name kya hai") ||
-  message.includes("mera name kia hae")
-) {
-  reply = userName ? "Aapka naam " + userName + " hai." : "Aap ne abhi apna naam nahi bataya.";
-}
-else if (message.includes("hello") || message.includes("hi") ||
-  if (message.includes("hello") || message.includes("hi") ||
+
+  if (
+    (message.startsWith("mera naam ") || message.startsWith("mera name ")) &&
+    !message.includes("kia") &&
+    !message.includes("kya")
+  ) {
+    userName = message.replace(/^mera (naam|name) /, "")
+      .replace(/\s+(hai|hae)$/, "").trim();
+
+    reply = "Aap se mil kar khushi hui, " + userName + "!";
+  }
+  else if (
+    message.includes("mera naam kya hai") ||
+    message.includes("mera naam kia hae") ||
+    message.includes("mera name kya hai") ||
+    message.includes("mera name kia hae")
+  ) {
+    reply = userName
+      ? "Aapka naam " + userName + " hai."
+      : "Aap ne abhi apna naam nahi bataya.";
+  }
+  else if (message.includes("hello") || message.includes("hi") ||
       message.includes("salam") || message.includes("assalam")) {
     reply = "Wa Alaikum Assalam! Digital Zone mein khush aamdeed!";
   }
-  else if (message.includes("computer kya hai") || message.includes("computer")) {
+  else if (message.includes("computer")) {
     reply = "Computer ek electronic machine hai jo information process karta hai.";
   }
-  else if (message.includes("internet kya hai") || message.includes("internet")) {
+  else if (message.includes("internet")) {
     reply = "Internet duniya bhar ke computers ko connect karta hai.";
   }
-else if (message.includes("aap ka naam") || message.includes("tumhara naam") || message === "name") {
+  else if (message.includes("aap ka naam") || message.includes("tumhara naam") || message === "name") {
     reply = "Mera naam Digital Zone Assistant hai.";
   }
-  else if (message.includes("website kya hai") || message.includes("website")) {
+  else if (message.includes("website")) {
     reply = "Website internet par mojood web pages ka majmua hoti hai.";
   }
-  else if (message.includes("technology kya hai") || message.includes("technology")) {
+  else if (message.includes("technology")) {
     reply = "Technology science aur tools ka istemal hai jo zindagi asaan banati hai.";
   }
   else if (message.includes("shukriya") || message.includes("thanks")) {
@@ -329,44 +320,47 @@ else if (message.includes("aap ka naam") || message.includes("tumhara naam") || 
   else if (message.includes("date") || message.includes("tareekh")) {
     reply = "Aaj ki date: " + new Date().toLocaleDateString();
   }
-      else if (message.includes("pakistan") || message.includes("capital")) {
+  else if (message.includes("pakistan") || message.includes("capital")) {
     reply = "Pakistan ka capital Islamabad hai.";
   }
-else if (message.includes("html")) {
-  reply = "HTML ویب سائٹ کا ڈھانچہ بنانے کے لیے استعمال ہوتی ہے۔";
-}
- else if (message.includes("css")) {
-  reply = "CSS ویب سائٹ کو خوبصورت بنانے اور اس کا ڈیزائن تبدیل کرنے کے لیے استعمال ہوتی ہے۔";
-}
- else if (message.includes("javascript")) {
-  reply = "JavaScript ویب سائٹ کو متحرک اور انٹرایکٹو بنانے کے لیے استعمال ہوتی ہے۔";
-}
-   else if (message.includes("firebase")) {
-  reply = "Firebase گوگل کا ایک پلیٹ فارم ہے جو ویب سائٹس اور ایپس کو مختلف سہولیات فراہم کرتا ہے۔";
-}
- else if (message.includes("google")) {
-  reply = "گوگل ایک مشہور سرچ انجن اور ٹیکنالوجی کمپنی ہے۔";
-}
+  else if (message.includes("html")) {
+    reply = "HTML website ka structure banane ke liye use hoti hai.";
+  }
+  else if (message.includes("css")) {
+    reply = "CSS website ko khoobsurat banane ke liye use hoti hai.";
+  }
+  else if (message.includes("javascript")) {
+    reply = "JavaScript website ko interactive banati hai.";
+  }
+  else if (message.includes("firebase")) {
+    reply = "Firebase Google ka platform hai jo websites aur apps ko services deta hai.";
+  }
+  else if (message.includes("google")) {
+    reply = "Google ek mashhoor search engine aur technology company hai.";
+  }
   else if (message.includes("youtube")) {
     reply = "YouTube ek video sharing platform hai jahan aap videos dekh aur share kar sakte hain.";
   }
   else if (message.includes("facebook")) {
-  reply = "Facebook ek social media platform hai jahan log posts, photos aur videos share karte hain.";
+    reply = "Facebook ek social media platform hai jahan log posts, photos aur videos share karte hain.";
   }
   else if (message.includes("mobile")) {
-   reply = "Mobile phone ek electronic device hai jis se hum calls, messages, internet aur apps istemal kar sakte hain.";
+    reply = "Mobile phone ek electronic device hai jis se hum calls, messages, internet aur apps istemal kar sakte hain.";
   }
   else if (message.includes("laptop")) {
-   reply = "Laptop ek portable computer hai jis par hum internet, games, office work aur programming kar sakte hain.";
+    reply = "Laptop ek portable computer hai jis par hum internet, games, office work aur programming kar sakte hain.";
   }
   else if (message.includes("bye") || message.includes("allah hafiz")) {
-    reply = "Allah Hafiz! Digital Zone par aane ka shukriya. Apna khayal rakhiye ga, phir mulaqat hogi!";
+    reply = "Allah Hafiz! Digital Zone par aane ka shukriya. Apna khayal rakhiye ga!";
   }
 
+  chat.innerHTML += "<p>You: " + message.replace(/</g, "&lt;") + "</p>";
   chat.innerHTML += "<p>AI: " + reply + "</p>";
+
   input.value = "";
   chat.scrollTop = chat.scrollHeight;
 }
+
 </script>
 
 
