@@ -341,15 +341,17 @@ function sendMessage() {
     reply = "Aaj ki date: " + new Date().toLocaleDateString();
   }
   else if (
-    message.includes("kaise ho") ||
-    message.includes("ap kaise hae") ||
-message.includes("aap kaise hain") ||
-    message.includes("how are you") ||
-    message.includes("ap kia kar rahae hae") ||
-    message.includes("aap kya kar rahe hain") ||
-    message.includes("tum kya kar rahe ho")
+message.includes("kaise ho") ||
+  message.includes("how are you") ||
+  message.includes("ap kaise hae") ||
+  message.includes("ap kaisae hae") ||
+  message.includes("aap kaise hain") ||
+  message.includes("ap kia kar rahae hae") ||
+  message.includes("aap kya kar rahe hain") ||
+  message.includes("tum kya kar rahe ho")
   ) {
-    reply = "Main aapki madad karne ke liye hazir hoon!";
+    reply = "Main theek hoon! Aapki madad ke liye hazir hoon!";
+}
   }
   else if (message.includes("joke")) {
     reply = "Teacher: Homework kahan hai? Student: Sir, homework bhi online chala gaya!";
