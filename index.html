@@ -300,7 +300,13 @@ function sendMessage() {
     else reply = "Jawab: " + (a / b);
   }
 
-  else if (message.includes("hello") || message === "hi" ||
+else if (
+  message.includes("hello") ||
+  message.includes("hello") ||
+  message.includes("helo") ||
+  message.includes("helloo") ||
+  message === "hi"
+) {
            message.includes("salam") || message.includes("assalam")) {
     reply = "Wa Alaikum Assalam! Digital Zone mein khush aamdeed!";
   }
