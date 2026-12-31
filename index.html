@@ -352,7 +352,15 @@ else if (
   else if (message.includes("date") || message.includes("tareekh")) {
     reply = "Aaj ki date: " + new Date().toLocaleDateString();
   }
-  else if (message.includes("kaise ho") || message.includes("how are you")) {
+else if (
+  message.includes("kaise ho") ||
+  message.includes("how are you") ||
+  message.includes("ap kia kar rahae hae") ||
+  message.includes("aap kya kar rahe hain") ||
+  message.includes("tum kya kar rahe ho")
+) {
+  reply = "Main aapki madad karne ke liye hazir hoon!";
+}
     reply = "Main theek hoon! Aapki madad ke liye hazir hoon.";
   }
   else if (message.includes("joke")) {
