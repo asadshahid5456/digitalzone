@@ -282,6 +282,14 @@ function sendMessage() {
   } else if (message.includes("time")) {
     reply = "Abhi ka time: " + new Date().toLocaleTimeString();
   } else if (message.includes("date")) {
+      } else if (message.includes("school")) {
+    reply = "Aap Digital Zone par technology aur digital learning explore kar sakte hain.";
+  } else if (message.includes("computer")) {
+    reply = "Computer ek electronic machine hai jo information process karta hai.";
+  } else if (message.includes("internet")) {
+    reply = "Internet duniya bhar ke computers ko connect karta hai.";
+  } else if (message.includes("bye")) {
+    reply = "Allah Hafiz! Digital Zone par dobara aaiye ga.";
     reply = "Aaj ki date: " + new Date().toLocaleDateString();
   }
 
