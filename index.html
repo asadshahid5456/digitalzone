@@ -257,6 +257,7 @@ onkeydown="if(event.key==='Enter') sendMessage()">
 
 
 <script>
+<script>
 function sendMessage() {
   let input = document.getElementById("user-msg");
   let message = input.value.trim().toLowerCase();
@@ -266,31 +267,41 @@ function sendMessage() {
   let chat = document.getElementById("chat-box");
   let reply = "Maaf kijiye, mujhe ye sawal samajh nahi aaya.";
 
-  chat.innerHTML += "<p>You: " + message.replace(/</g, "&lt;") + "</p>";
+  chat.innerHTML += "<p>You: " +
+    message.replace(/</g, "&lt;") + "</p>";
 
-  if (message.includes("hello") || message.includes("hi") || message.includes("salam")) {
-    reply = "Assalam-o-Alaikum! Digital Zone mein khush aamdeed!";
-  } else if (message.includes("website")) {
-    reply = "Digital Zone hamari website hai.";
-  } else if (message.includes("course")) {
-    reply = "Aap Courses section mein courses dekh sakte hain.";
-  } else if (message.includes("technology")) {
-    reply = "Technology hamari zindagi ko asaan banati hai.";
-  } else if (message.includes("name")) {
-    reply = "Mera naam Digital Zone Assistant hai.";
-  } else if (message.includes("help")) {
-    reply = "Main aapki madad ke liye hazir hoon.";
-  } else if (message.includes("time")) {
-    reply = "Abhi ka time: " + new Date().toLocaleTimeString();
-   } else if (message.includes("date")) {
-    reply = "Aaj ki date: " + new Date().toLocaleDateString();
-  } else if (message.includes("school")) {
-    reply = "Aap Digital Zone par technology aur digital learning explore kar sakte hain.";
-  } else if (message.includes("computer")) {
+  if (message.includes("hello") || message.includes("hi") ||
+      message.includes("salam") || message.includes("assalam")) {
+    reply = "Wa Alaikum Assalam! Digital Zone mein khush aamdeed!";
+  }
+  else if (message.includes("computer kya hai") || message.includes("computer")) {
     reply = "Computer ek electronic machine hai jo information process karta hai.";
-  } else if (message.includes("internet")) {
+  }
+  else if (message.includes("internet kya hai") || message.includes("internet")) {
     reply = "Internet duniya bhar ke computers ko connect karta hai.";
-  } else if (message.includes("bye")) {
+  }
+  else if (message.includes("aap ka naam") || message.includes("tumhara naam") || message.includes("name")) {
+    reply = "Mera naam Digital Zone Assistant hai.";
+  }
+  else if (message.includes("website kya hai") || message.includes("website")) {
+    reply = "Website internet par mojood web pages ka majmua hoti hai.";
+  }
+  else if (message.includes("technology kya hai") || message.includes("technology")) {
+    reply = "Technology science aur tools ka istemal hai jo zindagi asaan banati hai.";
+  }
+  else if (message.includes("shukriya") || message.includes("thanks")) {
+    reply = "Aapka khair maqdam hai!";
+  }
+  else if (message.includes("kaise ho") || message.includes("how are you")) {
+    reply = "Main theek hoon! Aapki madad ke liye hazir hoon.";
+  }
+  else if (message.includes("time") || message.includes("waqt")) {
+    reply = "Abhi ka time: " + new Date().toLocaleTimeString();
+  }
+  else if (message.includes("date") || message.includes("tareekh")) {
+    reply = "Aaj ki date: " + new Date().toLocaleDateString();
+  }
+  else if (message.includes("bye") || message.includes("allah hafiz")) {
     reply = "Allah Hafiz! Digital Zone par dobara aaiye ga.";
   }
 
