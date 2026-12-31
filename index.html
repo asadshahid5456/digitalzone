@@ -118,9 +118,7 @@ document.querySelectorAll(".card").forEach(card=>{
 card.style.display=card.innerText.toLowerCase().includes(query)?"block":"none";
 });
 }
-</script>
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -129,14 +127,15 @@ import {
   initializeAppCheck,
   ReCaptchaEnterpriseProvider
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js";
-  import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
 import {
   getAI,
   getGenerativeModel,
   GoogleAIBackend
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js";
+
 const firebaseConfig = {
-apiKey: "AIzaSyASO-Z-zWtgYK5YUzmkaEObjqFusvFYPDw",
+  apiKey: "APNI_PURANI_API_KEY",
   authDomain: "juju-c478c.firebaseapp.com",
   projectId: "juju-c478c",
   storageBucket: "juju-c478c.firebasestorage.app",
@@ -144,18 +143,17 @@ apiKey: "AIzaSyASO-Z-zWtgYK5YUzmkaEObjqFusvFYPDw",
   appId: "1:254836951128:web:e00c4ecc7d185f7a09622d",
   measurementId: "G-7JG367TVF1"
 };
-import {
-  getAI,
-  getGenerativeModel,
-  GoogleAIBackend
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js";
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
+
+const app = initializeApp(firebaseConfig);
+
 const appCheck = initializeAppCheck(app, {
-  provider: new ReCaptchaEnterpriseProvider("6LfZlFUuAAAAAKuleFTggc2LO8UyVhLItPrrMCck"),
+  provider: new ReCaptchaEnterpriseProvider("APNI_SITE_KEY"),
   isTokenAutoRefreshEnabled: true
 });
-  const ai = getAI(app, {
+
+const auth = getAuth(app);
+
+const ai = getAI(app, {
   backend: new GoogleAIBackend()
 });
 
@@ -163,81 +161,9 @@ const model = getGenerativeModel(ai, {
   model: "gemini-4-hydrogen"
 });
 
+console.log("Firebase Connected Successfully!");
 console.log("Gemini AI Connected!");
- 
-
-  console.log("Firebase Connected Successfully!");
 </script>
-  
-<div style="text-align:center; padding:30px;">
-  <h2>Welcome to Digital World</h2>
-  <a href="login.html">
-    <button>Login / Sign Up</button>
-  </a>
-  <br><br>
-  <a href="dashboard.html">
-    <button>My Dashboard</button>
-  </a>
-</div>
-  
-<section style="padding:40px 20px; text-align:center; background:#101b3c; color:white;">
-  <h1>Welcome to Digital World</h1>
-  <p>Learn Technology, Discover New Ideas!</p>
-</section>
-
-<section style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px; padding:30px; text-align:center;">
-
-  <div style="background:#15264b; color:white; padding:25px; border-radius:15px; width:200px;">
-    <h2>📚</h2>
-    <h3>Online Learning</h3>
-    <p>Learn something new every day.</p>
-  </div>
-
-  <div style="background:#15264b; color:white; padding:25px; border-radius:15px; width:200px;">
-    <h2>💻</h2>
-    <h3>Technology</h3>
-    <p>Explore the world of technology.</p>
-  </div>
-
-  
-
-</section>
-
-<section id="about" style="background:#151f40; color:white; padding:40px; text-align:center;">
-  <h1>About Digital World</h1>
-  <p>Digital World is a platform where you can explore technology, learn new skills and discover new ideas.</p>
-  <p>Our mission is to make digital learning easy for everyone.</p>
-</section>
-
-<section id="services" style="background:#080d24; color:white; padding:40px; text-align:center;">
-  <h1>Our Services</h1>
-  <h3>💻 Technology Learning</h3>
-  
-  <h3>🌐 Digital Information</h3>
-</section>
-
-
-
-<section style="text-align:center; padding:35px; background:#080d24; color:white;">
-  <h2>Search Digital World</h2>
-
-  <input
-    type="text"
-    id="searchBox"
-    placeholder="Search here..."
-    style="padding:13px; width:70%; max-width:350px; border-radius:8px; border:none;"
-  >
-
-  <button
-    onclick="searchWebsite()"
-    style="padding:13px; background:#00e5ff; border:none; border-radius:8px;">
-    Search
-  </button>
-
-  <p id="searchResult"></p>
-</section>
-
-<script>
 function searchWebsite() {
   let query = document.getElementById("searchBox").value.toLowerCase();
 
