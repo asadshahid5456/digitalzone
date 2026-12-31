@@ -231,7 +231,7 @@ onkeydown="if(event.key==='Enter') sendMessage()">
   <button onclick="sendMessage()">Send</button>
 </div>
 
-<style>
+
 <style>
 #ai-chat {
   background: #18243a;
@@ -280,9 +280,45 @@ onkeydown="if(event.key==='Enter') sendMessage()">
 </style>
 
 <script>
+<script>
 function sendMessage() {
-;
-function sendMessage() {
+  let input = document.getElementById("user-msg");
+  let message = input.value.trim().toLowerCase();
+
+  if (!message) return;
+
+  let chat = document.getElementById("chat-box");
+  chat.innerHTML += "<p>You: " + message.replace(/</g, "&lt;") + "</p>";
+
+  let reply = "Maaf kijiye, mujhe ye sawal samajh nahi aaya.";
+
+  if (message.includes("hello") || message.includes("hi") || message.includes("salam")) {
+    reply = "Assalam-o-Alaikum! Digital Zone mein khush aamdeed!";
+  } else if (message.includes("website")) {
+    reply = "Digital Zone hamari website hai.";
+  } else if (message.includes("course")) {
+    reply = "Aap Courses section mein courses dekh sakte hain.";
+  } else if (message.includes("technology")) {
+    reply = "Technology hamari zindagi ko asaan banati hai.";
+  } else if (message.includes("name")) {
+    reply = "Mera naam Digital Zone Assistant hai.";
+  } else if (message.includes("help")) {
+    reply = "Main aapki madad ke liye hazir hoon.";
+  } else if (message.includes("how are you")) {
+    reply = "Main theek hoon! Aap sunayein?";
+  } else if (message.includes("thank")) {
+    reply = "Aapka bohat shukriya!";
+  } else if (message.includes("time")) {
+    reply = "Abhi ka time: " + new Date().toLocaleTimeString();
+  } else if (message.includes("date")) {
+    reply = "Aaj ki date: " + new Date().toLocaleDateString();
+  }
+
+  chat.innerHTML += "<p>AI: " + reply + "</p>";
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
   let input = document.getElementById("user-msg");
   let message = input.value.trim().toLowerCase();
 
