@@ -144,6 +144,15 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js";
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
+  const ai = getAI(app, {
+  backend: new GoogleAIBackend()
+});
+
+const model = getGenerativeModel(ai, {
+  model: "gemini-4-hydrogen"
+});
+
+console.log("Gemini AI Connected!");
  
 
   console.log("Firebase Connected Successfully!");
