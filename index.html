@@ -267,7 +267,11 @@ function sendMessage() {
 
   let chat = document.getElementById("chat-box");
   let reply = "Maaf kijiye, mujhe ye sawal samajh nahi aaya.";
-  if (message.startsWith("mera naam ") || message.startsWith("mera name ")) {
+if (
+  (message.startsWith("mera naam ") || message.startsWith("mera name ")) &&
+  !message.includes("kia") &&
+  !message.includes("kya")
+) {
   userName = message.replace(/^mera (naam|name) /, "").replace("hai", "").replace("hae", "").trim();
   reply = "Aap se mil kar khushi hui, " + userName + "!";
 }
