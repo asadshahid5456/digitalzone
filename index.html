@@ -188,8 +188,8 @@ const userNameMatch = message.match(
   /mera (naam|name) (.+?) (hai|hae)$/i
 );
 
-if (nameMatch) {
-  const userName = nameMatch[2].trim();
+if (userNameMatch) {
+  const userName = userNameMatch[2].trim();
 
   localStorage.setItem(
     "digitalZoneUserName",
