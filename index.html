@@ -230,133 +230,35 @@ onkeydown="if(event.key==='Enter') sendMessage()">
 let userName = "";
   
 
-function sendMessage() {
+async function sendMessage() {
   let input = document.getElementById("user-msg");
-  let message = input.value.trim().toLowerCase();
+  let message = input.value.trim();
 
   if (message === "") return;
 
   let chat = document.getElementById("chat-box");
-  let reply = "Maaf kijiye, mujhe ye sawal samajh nahi aaya.";
-
-  if (/^mera (naam|name) (kia|kya) (hai|hae)$/.test(message)) {
-    reply = userName
-      ? "Aapka naam " + userName + " hai."
-      : "Aap ne abhi apna naam nahi bataya.";
-  }
-  else if (/^mera (naam|name) .+/.test(message)) {
-    userName = message.replace(/^mera (naam|name) /, "")
-      .replace(/\s+(hai|hae)$/, "").trim();
-    reply = "Aap se mil kar khushi hui, " + userName + "!";
-  }
-  else if (/^-?\d+(\.\d+)?\s*[+\-*/]\s*-?\d+(\.\d+)?$/.test(message)) {
-    let match = message.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(-?\d+(?:\.\d+)?)$/);
-    let a = Number(match[1]);
-    let b = Number(match[3]);
-    let op = match[2];
-
-    if (op === "+") reply = "Jawab: " + (a + b);
-    else if (op === "-") reply = "Jawab: " + (a - b);
-    else if (op === "*") reply = "Jawab: " + (a * b);
-    else if (b === 0) reply = "Zero se divide nahi kar sakte.";
-    else reply = "Jawab: " + (a / b);
-  }
-  else if (
-    message.includes("hello") ||
-    message.includes("helklo") ||
-    message.includes("helo") ||
-    message.includes("helloo") ||
-    message === "hi"
-  ) {
-    reply = "Hello! Digital Zone mein khush aamdeed!";
-  }
-  else if (message.includes("salam") || message.includes("assalam")) {
-    reply = "Wa Alaikum Assalam! Digital Zone mein khush aamdeed!";
-  }
-  else if (message.includes("computer")) {
-    reply = "Computer ek electronic machine hai jo information process karta hai.";
-  }
-  else if (message.includes("internet")) {
-    reply = "Internet duniya bhar ke computers ko connect karta hai.";
-  }
-  else if (message.includes("html")) {
-    reply = "HTML website ka structure banane ke liye use hoti hai.";
-  }
-  else if (message.includes("css")) {
-    reply = "CSS website ko khoobsurat banane ke liye use hoti hai.";
-  }
-  else if (message.includes("javascript")) {
-    reply = "JavaScript website ko interactive banati hai.";
-  }
-  else if (message.includes("firebase")) {
-    reply = "Firebase Google ka platform hai jo websites aur apps ko services deta hai.";
-  }
-  else if (message.includes("google")) {
-    reply = "Google ek mashhoor search engine aur technology company hai.";
-  }
-  else if (message.includes("youtube")) {
-    reply = "YouTube ek video sharing platform hai.";
-  }
-  else if (message.includes("facebook")) {
-    reply = "Facebook ek social media platform hai.";
-  }
-  else if (message.includes("website")) {
-    reply = "Website internet par mojood web pages ka majmua hoti hai.";
-  }
-  else if (message.includes("technology")) {
-    reply = "Technology science aur tools ka istemal hai jo zindagi asaan banati hai.";
-  }
-  else if (message.includes("pakistan") || message.includes("capital")) {
-    reply = "Pakistan ka capital Islamabad hai.";
-  }
-  else if (message.includes("time") || message.includes("waqt")) {
-    reply = "Abhi ka time: " + new Date().toLocaleTimeString();
-  }
-  else if (message.includes("date") || message.includes("tareekh")) {
-    reply = "Aaj ki date: " + new Date().toLocaleDateString();
-  }
-  else if (
-    message.includes("kaise ho") ||
-    message.includes("how are you") ||
-    message.includes("ap kaise hae") ||
-    message.includes("ap kaisae hae") ||
-    message.includes("ap kaisae hain") ||
-    message.includes("aap kaise hain") ||
-    message.includes("ap kia kar rahae hae") ||
-    message.includes("aap kya kar rahe hain") ||
-    message.includes("tum kya kar rahe ho")
-  ) {
-    reply = "Main theek hoon! Aapki madad ke liye hazir hoon!";
-  }
-  else if (message.includes("joke")) {
-    reply = "Teacher: Homework kahan hai? Student: Sir, homework bhi online chala gaya!";
-  }
-  else if (message.includes("shukriya") || message.includes("thanks")) {
-    reply = "Aapka khair maqdam hai!";
-  }
-  else if (message.includes("aap ka naam") || message.includes("tumhara naam")) {
-    reply = "Mera naam Digital Zone Assistant hai.";
-  }
-  else if (message === "help" || message.includes("madad")) {
-    reply = "Aap computer, internet, HTML, CSS, JavaScript, Google, Pakistan, time, date aur maths ke sawal pooch sakte hain.";
-  }
-  else if (message.includes("bye") || message.includes("allah hafiz")) {
-    reply = "Allah Hafiz! Digital Zone par aane ka shukriya!";
-  }
 
   let userLine = document.createElement("p");
   userLine.textContent = "You: " + message;
   chat.appendChild(userLine);
 
   let aiLine = document.createElement("p");
-  aiLine.textContent = "AI: " + reply;
+  aiLine.textContent = "AI: Jawab soch raha hoon...";
   chat.appendChild(aiLine);
 
   input.value = "";
   chat.scrollTop = chat.scrollHeight;
+
+  try {
+    let reply = await window.askGemini(message);
+    aiLine.textContent = "AI: " + reply;
+  } catch (error) {
+    aiLine.textContent = "AI: Filhal jawab nahi mil saka.";
+    console.error(error);
+  }
+
+  chat.scrollTop = chat.scrollHeight;
 }
-
-
 
 
 </script>
