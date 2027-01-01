@@ -254,69 +254,82 @@ onkeydown="if(event.key==='Enter') sendMessage()">
   <button onclick="sendMessage()">Send</button>
   </div>
 
-
 <script>
-let userName = "";
-  window.addEventListener("load", function() {
-  let chat = document.getElementById("chat-box");
+function showChatHistory() {
+  const chat = document.getElementById("chat-box");
+  let history = [];
 
-  let history = JSON.parse(
-    localStorage.getItem("digitalZoneHistory") || "[]"
-  );
+  try {
+    history = JSON.parse(
+      localStorage.getItem("digitalZoneHistory") || "[]"
+    );
+  } catch (error) {
+    console.error(error);
+  }
+
+  chat.innerHTML = "";
+
+  if (history.length === 0) {
+    chat.innerHTML =
+      "<p>AI: Assalam-o-Alaikum! Main aapki kya madad kar sakta hoon?</p>";
+  }
 
   history.forEach(function(item) {
-    let p = document.createElement("p");
+    if (!item.parts || !item.parts[0]) return;
 
-    if (item.role === "user") {
-      p.textContent = "You: " + item.parts[0].text;
-    } else {
-      p.textContent = "AI: " + item.parts[0].text;
-    }
+    const p = document.createElement("p");
+    p.textContent =
+      (item.role === "user" ? "You: " : "AI: ") +
+      item.parts[0].text;
 
     chat.appendChild(p);
   });
 
   chat.scrollTop = chat.scrollHeight;
-});
-  
+}
+
+window.addEventListener("load", showChatHistory);
 
 async function sendMessage() {
- 
-  let input = document.getElementById("user-msg");
-  let message = input.value.trim();
+  const input = document.getElementById("user-msg");
+  const chat = document.getElementById("chat-box");
+  const button = document.querySelector("#ai-chat button");
 
-  if (message === "") return;
+  const message = input.value.trim();
 
-  let chat = document.getElementById("chat-box");
+  if (!message) return;
 
-  let userLine = document.createElement("p");
+  if (typeof window.askGemini !== "function") {
+    alert("Firebase load nahi hua. Page refresh karein.");
+    return;
+  }
+
+  const userLine = document.createElement("p");
   userLine.textContent = "You: " + message;
   chat.appendChild(userLine);
 
-  let aiLine = document.createElement("p");
+  const aiLine = document.createElement("p");
   aiLine.textContent = "AI: Jawab soch raha hoon...";
   chat.appendChild(aiLine);
 
   input.value = "";
-  chat.scrollTop = chat.scrollHeight;
+  input.disabled = true;
+  button.disabled = true;
 
   try {
-    let reply = await window.askGemini(message);
+    const reply = await window.askGemini(message);
     aiLine.textContent = "AI: " + reply;
   } catch (error) {
     aiLine.textContent = "AI: Filhal jawab nahi mil saka.";
     console.error(error);
   }
 
+  input.disabled = false;
+  button.disabled = false;
+  input.focus();
   chat.scrollTop = chat.scrollHeight;
 }
-
-
 </script>
 
-
-
 </body>
-
 </html>
-
