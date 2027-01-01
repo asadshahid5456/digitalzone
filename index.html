@@ -122,8 +122,6 @@ card.style.display=card.innerText.toLowerCase().includes(query)?"block":"none";
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
 import {
   initializeAppCheck,
   ReCaptchaEnterpriseProvider
@@ -135,7 +133,7 @@ import {
   GoogleAIBackend
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js";
 
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+// Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyASO-Z-zWtgYK5YUzmkaEObjqFusvFYPDw",
   authDomain: "juju-c478c.firebaseapp.com",
@@ -146,76 +144,85 @@ const firebaseConfig = {
   measurementId: "G-JTETQ6CCEK"
 };
 
+// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-const appCheck = initializeAppCheck(app, {
-provider: new ReCaptchaEnterpriseProvider("6LfZlFUuAAAAANjdmmaKscoWVd7wyJRTpvXJyUXP"),
+// Initialize App Check
+initializeAppCheck(app, {
+  provider: new ReCaptchaEnterpriseProvider(
+    "6LfZlFUuAAAAANjdmmaKscoWVd7wyJRTpvXJyUXP"
+  ),
   isTokenAutoRefreshEnabled: true
 });
 
-const auth = getAuth(app);
-
+// Initialize Firebase AI
 const ai = getAI(app, {
   backend: new GoogleAIBackend()
 });
 
+// Select Gemini model
 const model = getGenerativeModel(ai, {
   model: "gemini-4-hydrogen"
 });
-let chatHistory = JSON.parse(
-  localStorage.getItem("digitalZoneHistory") || "[]"
-);
 
-window.askGemini = async function(message) {
+// Safely load previous chat history
+function loadChatHistory() {
   try {
-    chatHistory.push({
+    const saved = JSON.parse(
+      localStorage.getItem("digitalZoneHistory") || "[]"
+    );
+
+    return Array.isArray(saved) ? saved : [];
+  } catch (error) {
+    console.error("History Error:", error);
+    return [];
+  }
+}
+
+let chatHistory = loadChatHistory();
+
+// Send message to Gemini
+window.askGemini = async function(message) {
+  const newHistory = [
+    ...chatHistory,
+    {
       role: "user",
       parts: [{ text: message }]
-    });
+    }
+  ];
 
+  try {
     const result = await model.generateContent({
-      contents: chatHistory
+      contents: newHistory
     });
 
     const reply = result.response.text();
 
-    chatHistory.push({
-      role: "model",
-      parts: [{ text: reply }]
-    });
+    // Save only after a successful response
+    chatHistory = [
+      ...newHistory,
+      {
+        role: "model",
+        parts: [{ text: reply }]
+      }
+    ].slice(-20);
 
-    localStorage.setItem("digitalZoneHistory", JSON.stringify(chatHistory));
+    localStorage.setItem(
+      "digitalZoneHistory",
+      JSON.stringify(chatHistory)
+    );
 
     return reply;
 
   } catch (error) {
     console.error("Gemini Error:", error);
-    return "Maaf kijiye, abhi AI jawab nahi de pa raha.";
+    throw error;
   }
 };
 
 console.log("Firebase Connected Successfully!");
-console.log("Gemini AI Connected!");
+console.log("Gemini AI Ready!");
 </script>
-  
-  <script>
-function searchWebsite() {
-  let query = document.getElementById("searchBox").value.toLowerCase();
-
-  if (query.includes("about")) {
-    location.href = "#about";
-  } else if (query.includes("services")) {
-    location.href = "#services";
-  } else if (query.includes("contact")) {
-    location.href = "#contact";
-  } else {
-    document.getElementById("searchResult").textContent =
-      "No matching section found!";
-  }
-}
-  
-</script>
-
 
 <footer style="background:#151f40; color:white; text-align:center; padding:30px; margin-top:30px;">
 
