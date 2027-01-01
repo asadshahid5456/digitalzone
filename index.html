@@ -149,7 +149,10 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 
 const appCheck = initializeAppCheck(app, {
-  provider: new ReCaptchaEnterpriseProvider("6LfZlFUuAAAAANjdmmaKscoWVd7wyJRTpvXJyUXP"),
+  provider: new ReCaptchaEnterpriseProvider("<head>
+  <script src="https://www.google.com/recaptcha/enterprise.js?render=6LfZlFUuAAAAANjdmmaKscoWVd7wyJRTpvXJyUXP"></script>
+  <!-- Your code -->
+</head>"),
   isTokenAutoRefreshEnabled: true
 });
 
