@@ -162,12 +162,32 @@ const ai = getAI(app, {
 const model = getGenerativeModel(ai, {
   model: "gemini-4-hydrogen"
 });
+let chatHistory = [];
+
 window.askGemini = async function(message) {
   try {
-    const result = await model.generateContent(message);
-    return result.response.text();
+    chatHistory.push({
+      role: "user",
+      parts: [{ text: message }]
+    });
+
+    const result = await model.generateContent({
+      contents: chatHistory
+    });
+
+    const reply = result.response.text();
+
+    chatHistory.push({
+      role: "model",
+      parts: [{ text: reply }]
+    });
+
+    localStorage.setItem("digitalZoneHistory", JSON.stringify(chatHistory));
+
+    return reply;
+
   } catch (error) {
-    console.error(error);
+    console.error("Gemini Error:", error);
     return "Maaf kijiye, abhi AI jawab nahi de pa raha.";
   }
 };
