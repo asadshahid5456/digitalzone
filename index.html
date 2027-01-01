@@ -162,6 +162,15 @@ const ai = getAI(app, {
 const model = getGenerativeModel(ai, {
   model: "gemini-4-hydrogen"
 });
+window.askGemini = async function(message) {
+  try {
+    const result = await model.generateContent(message);
+    return result.response.text();
+  } catch (error) {
+    console.error(error);
+    return "Maaf kijiye, abhi AI jawab nahi de pa raha.";
+  }
+};
 
 console.log("Firebase Connected Successfully!");
 console.log("Gemini AI Connected!");
