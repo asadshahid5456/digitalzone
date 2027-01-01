@@ -250,6 +250,27 @@ onkeydown="if(event.key==='Enter') sendMessage()">
 
 <script>
 let userName = "";
+  window.addEventListener("load", function() {
+  let chat = document.getElementById("chat-box");
+
+  let history = JSON.parse(
+    localStorage.getItem("digitalZoneHistory") || "[]"
+  );
+
+  history.forEach(function(item) {
+    let p = document.createElement("p");
+
+    if (item.role === "user") {
+      p.textContent = "You: " + item.parts[0].text;
+    } else {
+      p.textContent = "AI: " + item.parts[0].text;
+    }
+
+    chat.appendChild(p);
+  });
+
+  chat.scrollTop = chat.scrollHeight;
+});
   
 
 async function sendMessage() {
