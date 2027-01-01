@@ -162,7 +162,9 @@ const ai = getAI(app, {
 const model = getGenerativeModel(ai, {
   model: "gemini-4-hydrogen"
 });
-let chatHistory = [];
+let chatHistory = JSON.parse(
+  localStorage.getItem("digitalZoneHistory") || "[]"
+);
 
 window.askGemini = async function(message) {
   try {
