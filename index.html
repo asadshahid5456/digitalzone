@@ -183,6 +183,27 @@ let chatHistory = loadChatHistory();
 
 // Send message to Gemini
 window.askGemini = async function(message) {
+  // User ka naam yaad rakhna
+const nameMatch = message.match(
+  /mera naam (.+?) hai/i
+);
+
+if (nameMatch) {
+  localStorage.setItem(
+    "digitalZoneUserName",
+    nameMatch[1].trim()
+  );
+}
+
+const savedName = localStorage.getItem(
+  "digitalZoneUserName"
+);
+
+if (savedName) {
+  message =
+    "User ka naam " + savedName +
+    " hai. Is baat ko yaad rakhein.\n" + message;
+}
   const newHistory = [
     ...chatHistory,
     {
