@@ -183,6 +183,36 @@ let chatHistory = loadChatHistory();
 
 // Send message to Gemini
 window.askGemini = async function(message) {
+  // Free chatbot answers
+const question = message.toLowerCase().trim();
+
+if (question.includes("html")) {
+  return "HTML website ka structure banane ke liye istemal hoti hai.";
+}
+
+if (question.includes("css")) {
+  return "CSS website ko design aur beautiful banane ke liye use hoti hai.";
+}
+
+if (question.includes("javascript") || question.includes("js")) {
+  return "JavaScript website ko interactive aur functional banati hai.";
+}
+
+if (question.includes("google")) {
+  return "Google aik mashhoor search engine aur technology company hai.";
+}
+
+if (question.includes("ap kais") || question.includes("aap kaise")) {
+  return "Main bilkul theek hoon! Shukriya. Aap kaise hain?";
+}
+
+if (question.includes("mera naam kya") || question.includes("mera name kia")) {
+  const savedName = localStorage.getItem("digitalZoneUserName");
+
+  return savedName
+    ? "Aapka naam " + savedName + " hai."
+    : "Aapne abhi apna naam nahi bataya.";
+}
   // User ka naam yaad rakhna
 const nameMatch = message.match(
   /mera naam (.+?) hai/i
