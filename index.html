@@ -183,6 +183,21 @@ let chatHistory = loadChatHistory();
 
 // Send message to Gemini
 window.askGemini = async function(message) {
+  // User ka naam save karna
+const nameMatch = message.match(
+  /mera (naam|name) (.+?) (hai|hae)$/i
+);
+
+if (nameMatch) {
+  const userName = nameMatch[2].trim();
+
+  localStorage.setItem(
+    "digitalZoneUserName",
+    userName
+  );
+
+  return "Aap se mil kar khushi hui, " + userName + "!";
+}
   // Free chatbot answers
 const question = message.toLowerCase().trim();
 
