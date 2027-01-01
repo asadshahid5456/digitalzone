@@ -190,14 +190,16 @@ const userNameMatch = message.match(
 );
 
 if (userNameMatch) {
+ if (userNameMatch) {
   const userName = userNameMatch[2].trim();
 
   localStorage.setItem(
     "digitalZoneUserName",
     userName
-      );
+  );
 
   return "Aap se mil kar khushi hui, " + userName + "!";
+}
 }
   );
 
