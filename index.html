@@ -228,27 +228,7 @@ if (question.includes("mera naam kya") || question.includes("mera name kia")) {
     ? "Aapka naam " + savedName + " hai."
     : "Aapne abhi apna naam nahi bataya.";
 }
-  // User ka naam yaad rakhna
-const nameMatch = message.match(
-  /mera naam (.+?) hai/i
-);
 
-if (nameMatch) {
-  localStorage.setItem(
-    "digitalZoneUserName",
-    nameMatch[1].trim()
-  );
-}
-
-const savedName = localStorage.getItem(
-  "digitalZoneUserName"
-);
-
-if (savedName) {
-  message =
-    "User ka naam " + savedName +
-    " hai. Is baat ko yaad rakhein.\n" + message;
-}
   const newHistory = [
     ...chatHistory,
     {
