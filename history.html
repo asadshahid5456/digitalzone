@@ -1,0 +1,146 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Zone - Chat History</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #080d24;
+  color: white;
+}
+
+header {
+  background: #101936;
+  padding: 20px;
+  text-align: center;
+  border-radius: 15px;
+}
+
+h1 {
+  color: #00e5ff;
+}
+
+.container {
+  max-width: 850px;
+  margin: 30px auto;
+}
+
+.chat-item {
+  background: #17294b;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 12px;
+  border-left: 4px solid #00d9ff;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  color: #00e5ff;
+  font-weight: bold;
+}
+
+.ai {
+  color: white;
+  margin-top: 10px;
+}
+
+button, a {
+  display: inline-block;
+  background: #007bff;
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  margin: 5px;
+}
+
+#history-list {
+  margin-top: 25px;
+}
+
+#empty {
+  text-align: center;
+  color: #aaa;
+  padding: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📜 Chat History</h1>
+<p>Digital Zone AI Assistant</p>
+</header>
+
+<div class="container">
+
+<a href="index.html">← Back to Home</a>
+
+<div id="history-list"></div>
+
+</div>
+
+<script>
+const historyList = document.getElementById("history-list");
+
+function showHistory() {
+  let history = [];
+
+  try {
+    history = JSON.parse(
+      localStorage.getItem("digitalZoneHistory") || "[]"
+    );
+  } catch (error) {
+    history = [];
+  }
+
+  historyList.innerHTML = "";
+
+  if (!history.length) {
+    historyList.innerHTML =
+      '<p id="empty">Abhi koi chat history available nahi hai.</p>';
+    return;
+  }
+
+  history.forEach(item => {
+    const box = document.createElement("div");
+    box.className = "chat-item";
+
+    const user = document.createElement("div");
+    user.className = "user";
+    user.textContent = "You: " + (item.role === "user"
+      ? item.parts?.[0]?.text || ""
+      : "");
+
+    const ai = document.createElement("div");
+    ai.className = "ai";
+    ai.textContent = item.role === "model"
+      ? "AI: " + (item.parts?.[0]?.text || "")
+      : "";
+
+    if (item.role === "user" || item.role === "model") {
+      box.appendChild(item.role === "user" ? user : ai);
+      historyList.appendChild(box);
+    }
+  });
+}
+
+showHistory();
+</script>
+
+</body>
+</html>
+```
