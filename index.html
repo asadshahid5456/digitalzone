@@ -181,31 +181,30 @@ function loadChatHistory() {
 }
 
 let chatHistory = loadChatHistory();
-
 // Send message to Gemini
 window.askGemini = async function(message) {
-// Naam poochne aur save karne ka code
-const question = message.toLowerCase().trim();
+  const question = message.toLowerCase().trim();
 
-if (/^mera (naam|name) (kia|kya) (hai|hae)\??$/.test(question)) {
-  const savedName = localStorage.getItem("digitalZoneUserName");
+  // Naam poochne ka code
+  if (/^mera (naam|name) (kia|kya) (hai|hae)\??$/.test(question)) {
+    const savedName = localStorage.getItem("digitalZoneUserName");
 
-  return savedName
-    ? "Aapka naam " + savedName + " hai."
-    : "Aapne abhi apna naam nahi bataya.";
-}
+    return savedName
+      ? "Aapka naam " + savedName + " hai."
+      : "Aapne abhi apna naam nahi bataya.";
+  }
 
-const userNameMatch = message.match(
-  /^mera (naam|name) (.+?) (hai|hae)$/i
-);
+  // Naam save karne ka code
+  const userNameMatch = message.match(
+    /^mera (naam|name) (.+?) (hai|hae)$/i
+  );
 
-if (userNameMatch) {
-  const userName = userNameMatch[2].trim();
+  if (userNameMatch) {
+    const userName = userNameMatch[2].trim();
+    localStorage.setItem("digitalZoneUserName", userName);
 
-  localStorage.setItem("digitalZoneUserName", userName);
-
-  return "Aap se mil kar khushi hui, " + userName + "!";
-}
+    return "Aap se mil kar khushi hui, " + userName + "!";
+  }
 
 if (question.includes("html")) {
   return "HTML website ka structure banane ke liye istemal hoti hai.";
