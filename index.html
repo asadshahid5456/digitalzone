@@ -226,14 +226,6 @@ if (question.includes("ap kais") || question.includes("aap kaise")) {
   return "Main bilkul theek hoon! Shukriya. Aap kaise hain?";
 }
 
-if (question.includes("mera naam kya") || question.includes("mera name kia")) {
-  const savedName = localStorage.getItem("digitalZoneUserName");
-
-  return savedName
-    ? "Aapka naam " + savedName + " hai."
-    : "Aapne abhi apna naam nahi bataya.";
-}
-
   const newHistory = [
     ...chatHistory,
     {
