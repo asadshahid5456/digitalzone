@@ -491,8 +491,9 @@ console.log("Gemini AI Ready!");
 ```
 
 <script>
+
 function showChatHistory() {
-  const chat = document.getElementById("chat-box");
+  const historyList = document.getElementById("history-list");
   let history = [];
 
   try {
@@ -500,31 +501,32 @@ function showChatHistory() {
       localStorage.getItem("digitalZoneHistory") || "[]"
     );
   } catch (error) {
-    console.error(error);
+    console.error("History Error:", error);
   }
 
-  chat.innerHTML = "";
+  historyList.innerHTML = "";
 
-  if (history.length === 0) {
-    chat.innerHTML =
-      "<p>AI: Assalam-o-Alaikum! Main aapki kya madad kar sakta hoon?</p>";
+  if (!history.length) {
+    historyList.textContent = "Abhi koi chat history nahi hai.";
+    return;
   }
 
   history.forEach(function(item) {
     if (!item.parts || !item.parts[0]) return;
 
     const p = document.createElement("p");
+    p.className = "chat-item";
+
     p.textContent =
       (item.role === "user" ? "You: " : "AI: ") +
       item.parts[0].text;
 
-    chat.appendChild(p);
+    historyList.appendChild(p);
   });
-
-  chat.scrollTop = chat.scrollHeight;
 }
 
 window.addEventListener("load", showChatHistory);
+
 
 async function sendMessage() {
   const input = document.getElementById("user-msg");
