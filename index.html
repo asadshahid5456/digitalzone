@@ -186,7 +186,7 @@ let chatHistory = loadChatHistory();
 window.askGemini = async function(message) {
 // User ka naam save karna
 const userNameMatch = message.match(
-  /mera (naam|name) (.+?) (hai|hae)$/i
+  /^mera (naam|name) (?!kya$|kia$)(.+?) (hai|hae)$/i
 );
 
 if (userNameMatch) {
