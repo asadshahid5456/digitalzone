@@ -406,16 +406,30 @@ console.log("Gemini AI Ready!");
 
 </footer>
 
+  ```html
+<div id="ai-layout">
+
   <div id="ai-chat">
-  <h2>🤖 Digital Zone AI Assistant</h2>
-  <div id="chat-box">
-    <p>AI: Assalam-o-Alaikum! Main aapki kya madad kar sakta hoon?</p>
+    <h2>🤖 Digital Zone AI Assistant</h2>
+
+    <div id="chat-box">
+      <p>AI: Assalam-o-Alaikum! Main aapki kya madad kar sakta hoon?</p>
+    </div>
+
+    <input id="user-msg" type="text"
+      placeholder="Apna sawal likhein..."
+      onkeydown="if(event.key==='Enter') sendMessage()">
+
+    <button onclick="sendMessage()">Send</button>
   </div>
-<input id="user-msg" type="text"
-placeholder="Apna sawal likhein..."
-onkeydown="if(event.key==='Enter') sendMessage()">
-  <button onclick="sendMessage()">Send</button>
+
+  <div id="history-panel">
+    <h2>📜 Chat History</h2>
+    <div id="history-list"></div>
   </div>
+
+</div>
+```
 
 <script>
 function showChatHistory() {
