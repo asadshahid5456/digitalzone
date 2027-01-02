@@ -184,6 +184,20 @@ let chatHistory = loadChatHistory();
 // Send message to Gemini
 window.askGemini = async function(message) {
   const question = message.toLowerCase().trim();
+  // User ka mood samajhna
+if (
+  question.includes("main khush hoon") ||
+  question.includes("mein khush hoon")
+) {
+  return "Wah! Ye bohat achhi baat hai! Aapka din achha guzre!";
+}
+
+if (
+  question.includes("main pareshan hoon") ||
+  question.includes("mein pareshan hoon")
+) {
+  return "Kya baat hai? Agar aap batana chahein to main aapki baat sun sakta hoon.";
+}
   // User ki tabiyat ka jawab
 if (
   question.includes("main theek hoon") ||
