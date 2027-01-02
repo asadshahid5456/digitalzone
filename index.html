@@ -137,7 +137,66 @@ button{padding:10px 20px;background:#00e5ff;border:0;border-radius:20px;cursor:p
   width: 94%;
   margin: 40px auto;
 }
+```css
+/* AI Chat with Side History */
 
+#ai-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  width: 96%;
+  max-width: 1400px;
+  margin: 30px auto;
+}
+
+#ai-layout #ai-chat {
+  flex: 1;
+  width: auto;
+  max-width: none;
+  margin: 0;
+}
+
+#history-panel {
+  width: 280px;
+  min-height: 480px;
+  background: #101936;
+  border: 1px solid #263e70;
+  border-radius: 18px;
+  padding: 18px;
+}
+
+#history-panel h2 {
+  color: #00e5ff;
+  font-size: 21px;
+}
+
+#history-list {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+#history-list .chat-item {
+  background: #17294b;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+@media(max-width: 800px) {
+  #ai-layout {
+    flex-direction: column;
+  }
+
+  #history-panel {
+    width: 100%;
+  }
+
+  #ai-layout #ai-chat {
+    width: 100%;
+  }
+}
+```
 </style>
 </head>
 <body>
