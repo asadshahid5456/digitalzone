@@ -184,6 +184,14 @@ let chatHistory = loadChatHistory();
 // Send message to Gemini
 window.askGemini = async function(message) {
   const question = message.toLowerCase().trim();
+  // User ki tabiyat ka jawab
+if (
+  question.includes("main theek hoon") ||
+  question.includes("mein theek hoon") ||
+  question.includes("i am fine")
+) {
+  return "Ye sun kar achha laga! Aaj aap kya karna chahte hain?";
+}
   // Naam ke sath salam ka jawab
 if (/^(hi|hello|salam|assalam-o-alaikum|assalam alaikum)$/i.test(question)) {
   const savedName = localStorage.getItem("digitalZoneUserName");
