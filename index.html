@@ -5,6 +5,104 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital Zone</title>
+  
+/* Premium AI Chat Design */
+
+#ai-chat {
+  width: 94%;
+  max-width: 1050px;
+  padding: 35px;
+  margin: 45px auto;
+  background: linear-gradient(135deg, #17264b, #10172f);
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  border-radius: 25px;
+  box-shadow: 0 10px 45px rgba(0, 200, 255, 0.12);
+}
+
+#ai-chat h2 {
+  font-size: 32px;
+  color: #00e5ff;
+  text-shadow: 0 0 15px rgba(0, 229, 255, 0.35);
+  margin-bottom: 28px;
+}
+
+#chat-box {
+  height: 480px;
+  padding: 25px;
+  background: #080e22;
+  border: 1px solid #263b65;
+  border-radius: 18px;
+  line-height: 1.8;
+  font-size: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #00cfff #080e22;
+}
+
+#chat-box p {
+  padding: 13px 17px;
+  margin: 12px 0;
+  border-radius: 14px;
+  background: #142342;
+  border-left: 3px solid #00cfff;
+}
+
+#user-msg {
+  width: 78%;
+  padding: 17px;
+  background: #f4f8ff;
+  color: #111827;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font-size: 16px;
+  outline: none;
+}
+
+#user-msg:focus {
+  border-color: #00d9ff;
+  box-shadow: 0 0 15px rgba(0, 217, 255, 0.25);
+}
+
+#ai-chat button {
+  padding: 16px 28px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #00d9ff, #0875ff);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#ai-chat button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(0, 217, 255, 0.35);
+}
+
+@media(max-width:600px) {
+  #ai-chat {
+    width: 96%;
+    padding: 15px;
+  }
+
+  #ai-chat h2 {
+    font-size: 23px;
+  }
+
+  #chat-box {
+    height: 400px;
+    padding: 12px;
+  }
+
+  #user-msg {
+    width: 100%;
+  }
+
+  #ai-chat button {
+    margin-top: 10px;
+    width: 100%;
+  }
+}
+
 <style>
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{margin:0;font-family:Arial;background:#080d24;color:white}
