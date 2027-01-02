@@ -186,9 +186,30 @@ let chatHistory = loadChatHistory();
 window.askGemini = async function(message) {
 // User ka naam save karna
 const userNameMatch = message.match(
-  /^mera (naam|name) (?!kya\b|kia\b)(.+?) (hai|hae)$/i
+ // Naam poochne ka code
+const question = message.toLowerCase().trim();
+
+if (/^mera (naam|name) (kia|kya) hae\??$/.test(question) ||
+    /^mera (naam|name) (kia|kya) hai\??$/.test(question)) {
+
+  const savedName = localStorage.getItem("digitalZoneUserName");
+
+  return savedName
+    ? "Aapka naam " + savedName + " hai."
+    : "Aapne abhi apna naam nahi bataya.";
+}
+
+// Naam save karne ka code
+const userNameMatch = message.match(
+  /^mera (naam|name) (.+?) (hai|hae)$/i
 );
+
 if (userNameMatch) {
+  const userName = userNameMatch[2].trim();
+  localStorage.setItem("digitalZoneUserName", userName);
+
+  return "Aap se mil kar khushi hui, " + userName + "!";
+}
   const userName = userNameMatch[2].trim();
 
   localStorage.setItem(
