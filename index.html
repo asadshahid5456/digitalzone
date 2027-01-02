@@ -557,6 +557,7 @@ async function sendMessage() {
   try {
     const reply = await window.askGemini(message);
     aiLine.textContent = "AI: " + reply;
+    showChatHistory();
   } catch (error) {
     aiLine.textContent = "AI: Filhal jawab nahi mil saka.";
     console.error(error);
