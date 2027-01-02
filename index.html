@@ -113,6 +113,8 @@ button{padding:10px 20px;background:#00e5ff;border:0;border-radius:20px;cursor:p
 #ai-chat #chat-box {
   background: #080d24 !important;
   color: #ffffff;
+
+  
   text-align: left !important;
   padding: 25px !important;
   height: 480px;
@@ -356,6 +358,21 @@ let chatHistory = loadChatHistory();
 // Send message to Gemini
 window.askGemini = async function(message) {
   const question = message.toLowerCase().trim();
+  // English greetings
+if (
+  question.includes("how are you") ||
+  question.includes("how r u")
+) {
+  return "I am fine, thank you! How can I help you today?";
+}
+
+if (question === "how are you doing") {
+  return "I am doing great! Thanks for asking.";
+}
+
+if (question === "what are you doing") {
+  return "I am here to help you. What would you like to know?";
+}
   // User ka mood samajhna
 if (
   question.includes("main khush hoon") ||
