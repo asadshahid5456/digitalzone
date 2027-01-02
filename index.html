@@ -184,14 +184,10 @@ let chatHistory = loadChatHistory();
 
 // Send message to Gemini
 window.askGemini = async function(message) {
-// User ka naam save karna
-const userNameMatch = message.match(
- // Naam poochne ka code
+// Naam poochne aur save karne ka code
 const question = message.toLowerCase().trim();
 
-if (/^mera (naam|name) (kia|kya) hae\??$/.test(question) ||
-    /^mera (naam|name) (kia|kya) hai\??$/.test(question)) {
-
+if (/^mera (naam|name) (kia|kya) (hai|hae)\??$/.test(question)) {
   const savedName = localStorage.getItem("digitalZoneUserName");
 
   return savedName
@@ -199,27 +195,17 @@ if (/^mera (naam|name) (kia|kya) hae\??$/.test(question) ||
     : "Aapne abhi apna naam nahi bataya.";
 }
 
-// Naam save karne ka code
 const userNameMatch = message.match(
   /^mera (naam|name) (.+?) (hai|hae)$/i
 );
 
 if (userNameMatch) {
   const userName = userNameMatch[2].trim();
+
   localStorage.setItem("digitalZoneUserName", userName);
 
   return "Aap se mil kar khushi hui, " + userName + "!";
 }
-  const userName = userNameMatch[2].trim();
-
-  localStorage.setItem(
-    "digitalZoneUserName",
-    userName
-  );
-
-  return "Aap se mil kar khushi hui, " + userName + "!";
-}
-const question = message.toLowerCase().trim();
 
 if (question.includes("html")) {
   return "HTML website ka structure banane ke liye istemal hoti hai.";
